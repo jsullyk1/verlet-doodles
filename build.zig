@@ -11,7 +11,6 @@ pub fn build(b: *std.Build) void {
         .optimize = optimize,
     });
     const raylib = raylib_dep.module("raylib");
-    const raylib_artifact = raylib_dep.artifact("raylib");
 
     const core = b.addModule("core", .{
         .root_source_file = b.path("src/core/root.zig"),
@@ -47,23 +46,17 @@ pub fn build(b: *std.Build) void {
         }),
     });
 
-    basic_exe.linkLibrary(raylib_artifact);
-    verlet_exe.linkLibrary(raylib_artifact);
 
     b.installArtifact(basic_exe);
     b.installArtifact(verlet_exe);
 
     const run_verlet = b.addRunArtifact(verlet_exe);
     run_verlet.step.dependOn(b.getInstallStep());
-    if (b.args) |args| {
-        run_verlet.addArgs(args);
-    }
+    run_verlet.addPassthruArgs();
 
     const run_basic = b.addRunArtifact(basic_exe);
     run_basic.step.dependOn(b.getInstallStep());
-    if (b.args) |args| {
-        run_basic.addArgs(args);
-    }
+    run_basic.addPassthruArgs();
 
     b.step("run-v", "Run the verlet version1").dependOn(&run_verlet.step);
     b.step("run-b", "Run the basic app").dependOn(&run_basic.step);
