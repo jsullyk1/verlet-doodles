@@ -3,12 +3,12 @@ const rl = @import("raylib");
 const Partical = @import("partical.zig").Partical;
 
 pub const EntityStore = struct {
-    gpa: std.heap.GeneralPurposeAllocator(.{}),
+    gpa: std.heap.DebugAllocator(.{}),
     entities: std.ArrayList(Partical),
     active: bool,
 
     pub fn init() @This() {
-        const gpa = std.heap.GeneralPurposeAllocator(.{}){};
+        const gpa = std.heap.DebugAllocator(.{}){};
         const el: std.ArrayList(Partical) = .empty;
 
         return .{

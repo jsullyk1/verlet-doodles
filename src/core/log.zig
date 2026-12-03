@@ -1,7 +1,7 @@
 const std = @import("std");
 const builtin = @import("builtin");
 
-const enable_debug_logs = builtin.mode == .Debug;
+const enable_debug_logs = builtin.mode == .debug;
 
 pub fn scoped(comptime scope: anytype) type {
     return struct {
