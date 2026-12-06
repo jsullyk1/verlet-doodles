@@ -3,11 +3,11 @@ const rl = @import("raylib");
 
 pub fn EntityStoreAOS(comptime T: type) type {
     return struct {
-        gpa: std.heap.GeneralPurposeAllocator(.{}),
+        gpa: std.heap.DebugAllocator(.{}),
         entities: std.ArrayList(T),
 
         pub fn init() @This() {
-            const gpa = std.heap.GeneralPurposeAllocator(.{}){};
+            const gpa = std.heap.DebugAllocator(.{}){};
             const el: std.ArrayList(T) = .empty;
 
             return .{
